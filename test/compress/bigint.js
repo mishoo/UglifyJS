@@ -104,3 +104,23 @@ issue_5728: {
     expect_stdout: "42"
     node_version: ">=10.4.0"
 }
+
+postfix_unused: {
+    options = {
+        unused: true,
+    }
+    input: {
+        function f(b) {
+            return b = 1n, b++;
+        }
+        console.log(String(f(0)));
+    }
+    expect: {
+        function f(b) {
+            return b = 1n, b++;
+        }
+        console.log(String(f(0)));
+    }
+    expect_stdout: "1"
+    node_version: ">=10.4.0"
+}
