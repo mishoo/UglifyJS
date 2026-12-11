@@ -64,4 +64,16 @@ describe("Template literals", function() {
             assert.strictEqual(run_code(result.code), run_code(input), test[0]);
         });
     });
+    it("Should preserve object coercion with compression enabled", function() {
+        if (semver.satisfies(process.version, "<4")) return;
+        var input = [
+            "var price = { valueOf: function() { return 42; }, toString: function() { return \"$42.00\"; } };",
+            "console.log(`total: ${price}`);",
+            "console.log(`${price} each`);",
+            "console.log(`${price}${price}`);",
+        ].join("\n");
+        var result = UglifyJS.minify(input);
+        if (result.error) throw result.error;
+        assert.strictEqual(run_code(result.code), run_code(input));
+    });
 });

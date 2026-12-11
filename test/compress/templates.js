@@ -143,7 +143,7 @@ booleans: {
     }
     expect: {
         var a;
-        console.log("$" + a + a ? "PASS" : "FAIL");
+        console.log(`$${a}${a}` ? "PASS" : "FAIL");
     }
     expect_stdout: "PASS"
     node_version: ">=4"
@@ -830,7 +830,7 @@ issue_5136: {
         console.log(`${A = []}${A[0] = 42}`);
     }
     expect: {
-        console.log(`` + (A = []) + (A[0] = 42));
+        console.log(`${A = []}` + (A[0] = 42));
     }
     expect_stdout: "42"
     node_version: ">=4"
@@ -870,7 +870,7 @@ issue_5145_2: {
     }
     expect: {
         var a = [];
-        console.log("" + a + a + (a[0] = 42) + `
+        console.log(`${a}${a}${a[0] = 42}
 `);
     }
     expect_stdout: [
