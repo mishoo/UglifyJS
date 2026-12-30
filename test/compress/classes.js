@@ -4288,3 +4288,90 @@ issue_5880_3: {
     expect_stdout: "PASS"
     node_version: ">=12"
 }
+
+issue_5966: {
+    mangle = {
+        properties: {
+            debug: true,
+        },
+    }
+    input: {
+        class A {
+            #test = "PASS";
+            getValue() {
+                return this.#test;
+            }
+        }
+        console.log(new A().getValue());
+    }
+    expect: {
+        class A {
+            #_$test$_ = "PASS";
+            _$getValue$_() {
+                return this.#_$test$_;
+            }
+        }
+        console.log(new A()._$getValue$_());
+    }
+    expect_stdout: "PASS"
+    node_version: ">=12"
+}
+
+issue_5966_reserved: {
+    mangle = {
+        properties: {
+            debug: "XYZ",
+            reserved: [ "#_$test$XYZ_", "#s" ],
+        },
+    }
+    input: {
+        class A {
+            #test = "PASS";
+            #_$test$XYZ_ = "FAIL";
+            constructor() {
+                console.log(this.#test);
+            }
+        }
+        new A();
+    }
+    expect: {
+        class A {
+            #t = "PASS";
+            #_$test$XYZ_ = "FAIL";
+            constructor() {
+                console.log(this.#t);
+            }
+        }
+        new A();
+    }
+    expect_stdout: "PASS"
+    node_version: ">=12"
+}
+
+issue_5966_suffix: {
+    mangle = {
+        properties: {
+            debug: "my-build",
+        },
+    }
+    input: {
+        class A {
+            #test = "PASS";
+            constructor() {
+                console.log(this.#test);
+            }
+        }
+        new A();
+    }
+    expect: {
+        class A {
+            #s = "PASS";
+            constructor() {
+                console.log(this.#s);
+            }
+        }
+        new A();
+    }
+    expect_stdout: "PASS"
+    node_version: ">=12"
+}
